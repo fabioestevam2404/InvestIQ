@@ -1,7 +1,8 @@
 """InvestIQ — Portfolio Router"""
 
 from fastapi import APIRouter, HTTPException
-from app.services.profile_engine import get_portfolio, PROFILES
+
+from app.services.profile_engine import PROFILES, get_portfolio
 
 router = APIRouter()
 

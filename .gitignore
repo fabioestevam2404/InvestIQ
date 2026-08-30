@@ -38,11 +38,14 @@ desktop.ini
 .claude/
 
 # ── Arquivos legados (raiz) — protótipos substituídos pela pasta backend/ ──────
-mnt/
-ai_insight.py
-api.js
-main.py
-market.py
-profile_engine.py
-quiz.py
-simulation.py
+# Prefixo "/" é proposital: sem ele, esses nomes bloqueariam qualquer
+# arquivo homônimo em qualquer subpasta (ex.: backend/app/services/market.py),
+# não só os protótipos soltos na raiz que este bloco existe para ignorar.
+/mnt/
+/ai_insight.py
+/api.js
+/main.py
+/market.py
+/profile_engine.py
+/quiz.py
+/simulation.py

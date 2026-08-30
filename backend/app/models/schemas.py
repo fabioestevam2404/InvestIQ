@@ -1,7 +1,8 @@
 """InvestIQ — Pydantic Schemas"""
 
 from enum import Enum
-from typing import Dict, List, Any
+from typing import Any
+
 from pydantic import BaseModel, Field
 
 
@@ -15,7 +16,7 @@ class ProfileType(str, Enum):
 # ── Quiz ─────────────────────────────────────────────────────────────────────
 
 class QuizAnswers(BaseModel):
-    answers: Dict[int, int]
+    answers: dict[int, int]
 
 
 class ProfileResult(BaseModel):
@@ -25,6 +26,34 @@ class ProfileResult(BaseModel):
     percentage:  float
     risk_label:  str
     description: str
+
+
+class QuizOption(BaseModel):
+    label:  str
+    points: int
+
+
+class QuizQuestion(BaseModel):
+    id:          int
+    category:    str
+    question:    str
+    description: str
+    options:     list[QuizOption]
+
+
+class QuizQuestionsResponse(BaseModel):
+    questions: list[QuizQuestion]
+
+
+class ProfileSummary(BaseModel):
+    profile:          str
+    name:             str
+    score_range:      str
+    expected_return:  str
+
+
+class ProfilesListResponse(BaseModel):
+    profiles: list[ProfileSummary]
 
 
 # ── Simulation ────────────────────────────────────────────────────────────────
@@ -37,7 +66,7 @@ class SimulationRequest(BaseModel):
 
 
 class SimulationResponse(BaseModel):
-    data:              List[Dict[str, Any]]
+    data:              list[dict[str, Any]]
     weighted_return:   float
     final_carteira:    float
     final_cdi:         float
@@ -45,6 +74,25 @@ class SimulationResponse(BaseModel):
     gain_vs_cdi:       float
     total_contributed: float
     roi_percentage:    float
+
+
+class ScenarioResult(BaseModel):
+    monthly_contrib:   float
+    final_carteira:    float
+    total_contributed: float
+    roi_percentage:    float
+
+
+class ScenariosResponse(BaseModel):
+    profile:   str
+    scenarios: list[ScenarioResult]
+
+
+class BenchmarkRates(BaseModel):
+    cdi:      float = Field(description="Taxa CDI anual assumida (%)")
+    ibovespa: float = Field(description="Retorno médio anual assumido do Ibovespa (%)")
+    poupanca: float = Field(description="Retorno médio anual assumido da poupança (%)")
+    ipca:     float = Field(description="Inflação (IPCA) anual assumida (%)")
 
 
 # ── Report ────────────────────────────────────────────────────────────────────
@@ -59,3 +107,31 @@ class InsightRequest(BaseModel):
 class InsightResponse(BaseModel):
     insight: str
     profile: str
+
+
+# ── Market ────────────────────────────────────────────────────────────────────
+
+class MarketQuoteRequest(BaseModel):
+    profile: ProfileType
+
+
+class MarketQuote(BaseModel):
+    symbol:         str
+    name:           str
+    price:          float
+    change:         float
+    change_percent: float
+    volume:         int
+    high:           float
+    low:            float
+
+
+class MarketQuotesResponse(BaseModel):
+    profile: str
+    quotes:  list[MarketQuote]
+
+
+class MarketOverviewResponse(BaseModel):
+    ibovespa: MarketQuote
+    sp500_brl: MarketQuote
+    ifix:      MarketQuote
